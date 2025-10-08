@@ -1,24 +1,38 @@
-# README
+# SmartClass - Uzaktan Eğitim Platformu
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails 8 ile geliştirilmiş basit bir uzaktan eğitim platformu.
 
-Things you may want to cover:
+## Kurulum
 
-* Ruby version
+```bash
+bundle install
 
-* System dependencies
+rails db:create
+rails db:migrate
 
-* Configuration
+rails db:seed
 
-* Database creation
+rails server
+```
 
-* Database initialization
+## Özellikler
 
-* How to run the test suite
+- Öğretmen/Öğrenci rolleri
+- Ders oluşturma ve yönetimi
+- Ders kayıt sistemi
+- Değerlendirme ve yorum sistemi
+- API endpoints (/api/v1)
 
-* Services (job queues, cache servers, search engines, etc.)
+## API Endpoints
 
-* Deployment instructions
+- `GET /api/v1/courses` - Tüm dersler
+- `GET /api/v1/courses/:id` - Ders detayı
+- `GET /api/v1/teachers` - Tüm öğretmenler  
+- `GET /api/v1/teachers/:id` - Öğretmen detayı
 
-* ...
+## Teknolojiler
+
+- Ruby 3.3
+- Rails 8.0.3
+- SQLite3
+- TailwindCSS + DaisyUI
