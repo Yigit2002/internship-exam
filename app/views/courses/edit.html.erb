@@ -40,8 +40,8 @@
 
             <div class="grid md:grid-cols-2 gap-4">
               <div class="form-control">
-                <%= form.label :category, "Kategori", class: "label" %>
-                <%= form.select :category, Course::CATEGORIES, { prompt: "Kategori Seçin" }, { class: "select select-bordered w-full" } %>
+                <%= form.label :category_id, "Kategori", class: "label" %>
+                <%= form.select :category_id, options_from_collection_for_select(Category.all, :id, :name, @course.category_id), { prompt: "Kategori Seçin" }, { class: "select select-bordered w-full" } %>
               </div>
 
               <div class="form-control">

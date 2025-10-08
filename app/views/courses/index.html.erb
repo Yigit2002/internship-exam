@@ -37,7 +37,7 @@
             <p class="text-base-content/70"><%= course.description.truncate(100) %></p>
             
             <div class="flex flex-wrap gap-2 mt-2">
-              <span class="badge badge-outline"><%= course.category %></span>
+              <span class="badge badge-outline"><%= course.category.name %></span>
               <span class="badge badge-secondary"><%= course.level %></span>
               <span class="badge badge-<%= course.active? ? 'success' : 'warning' %>">
                   <%= course.active? ? 'Aktif' : 'Pasif' %>
