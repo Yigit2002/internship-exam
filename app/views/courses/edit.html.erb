@@ -1,0 +1,74 @@
+<div class="min-h-screen bg-base-200">
+  <div class="navbar bg-base-100 shadow-lg">
+    <div class="flex-1">
+      <%= link_to root_path, class: "btn btn-ghost text-2xl" do %>
+        <span class="text-primary">📚</span>
+        SmartClass
+      <% end %>
+    </div>
+    <div class="flex-none">
+      <%= link_to "Dersler", courses_path, class: "btn btn-outline" %>
+    </div>
+  </div>
+  
+  <div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto">
+      <h1 class="text-3xl font-bold mb-6">Dersi Düzenle</h1>
+      
+      <div class="card bg-base-100 shadow-lg">
+        <div class="card-body">
+          <%= form_with model: @course, class: "space-y-4" do |form| %>
+            <% if @course.errors.any? %>
+              <div class="alert alert-error">
+                <ul>
+                  <% @course.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="form-control">
+              <%= form.label :title, "Ders Başlığı", class: "label" %>
+              <%= form.text_field :title, class: "input input-bordered w-full", placeholder: "Örn: Matematik" %>
+            </div>
+
+            <div class="form-control">
+              <%= form.label :description, "Açıklama", class: "label" %>
+              <%= form.text_area :description, rows: 4, class: "textarea textarea-bordered w-full", placeholder: "Ders hakkında detaylı bilgi" %>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="form-control">
+                <%= form.label :category, "Kategori", class: "label" %>
+                <%= form.select :category, Course::CATEGORIES, { prompt: "Kategori Seçin" }, { class: "select select-bordered w-full" } %>
+              </div>
+
+              <div class="form-control">
+                <%= form.label :level, "Seviye", class: "label" %>
+                <%= form.select :level, Course::LEVELS, { prompt: "Seviye Seçin" }, { class: "select select-bordered w-full" } %>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="form-control">
+                <%= form.label :price, "Fiyat (TL)", class: "label" %>
+                <%= form.number_field :price, class: "input input-bordered w-full", min: 0, placeholder: "0" %>
+              </div>
+
+              <div class="form-control">
+                <%= form.label :status, "Durum", class: "label" %>
+                <%= form.select :status, { "Aktif" => "active", "Pasif" => "inactive" }, {}, { class: "select select-bordered w-full" } %>
+              </div>
+            </div>
+
+            <div class="card-actions justify-end mt-6">
+              <%= link_to "İptal", @course, class: "btn btn-outline" %>
+              <%= form.submit "Dersi Güncelle", class: "btn btn-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

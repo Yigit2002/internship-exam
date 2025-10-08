@@ -1,0 +1,84 @@
+<div class="min-h-screen bg-base-200">
+  <div class="navbar bg-base-100 shadow-lg">
+    <div class="flex-1">
+      <%= link_to root_path, class: "btn btn-ghost text-2xl" do %>
+        <span class="text-primary">📚</span>
+        SmartClass
+      <% end %>
+    </div>
+    <div class="flex-none">
+      <div class="flex items-center gap-3">
+        <span class="text-sm">
+          <div class="font-medium"><%= Current.user.full_name %></div>
+          <div class="text-xs opacity-70">
+            <span class="badge badge-<%= Current.user.teacher? ? 'primary' : 'secondary' %> badge-xs">
+              <%= Current.user.teacher? ? "Öğretmen" : "Öğrenci" %>
+            </span>
+          </div>
+        </span>
+        <%= button_to "Çıkış", session_path, method: :delete, class: "btn btn-outline btn-sm" %>
+      </div>
+    </div>
+  </div>
+  
+  <div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto">
+      <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+          <div class="mb-6">
+            <h1 class="card-title text-2xl"><%= @user.full_name %></h1>
+            <p class="text-base-content/70 mt-2">
+              <span class="badge badge-<%= @user.teacher? ? 'primary' : 'secondary' %> badge-outline">
+                <%= @user.teacher? ? "👨‍🏫 Öğretmen" : "👨‍🎓 Öğrenci" %>
+              </span>
+            </p>
+          </div>
+
+          <div class="divider">Profil Bilgileri</div>
+
+          <div class="space-y-4">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="form-control">
+                <label class="label">
+                  <span class="label-text font-medium">Ad</span>
+                </label>
+                <div class="bg-base-200 p-3 rounded-lg">
+                  <%= @user.first_name %>
+                </div>
+              </div>
+
+              <div class="form-control">
+                <label class="label">
+                  <span class="label-text font-medium">Soyad</span>
+                </label>
+                <div class="bg-base-200 p-3 rounded-lg">
+                  <%= @user.last_name %>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">E-posta Adresi</span>
+              </label>
+              <div class="bg-base-200 p-3 rounded-lg">
+                <%= @user.email_address %>
+              </div>
+            </div>
+
+            <% if @user.biography.present? %>
+              <div class="form-control">
+                <label class="label">
+                  <span class="label-text font-medium">Biyografi</span>
+                </label>
+                <div class="bg-base-200 p-3 rounded-lg">
+                  <%= @user.biography %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
