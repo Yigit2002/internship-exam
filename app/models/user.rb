@@ -4,6 +4,10 @@ class User < ApplicationRecord
   has_many :courses, dependent: :destroy
   has_many :course_registrations, dependent: :destroy
   has_many :registered_courses, through: :course_registrations, source: :course
+  
+  has_many :comments, dependent: :destroy
+  has_many :received_comments, class_name: 'Comment', foreign_key: 'teacher_user_id', dependent: :destroy
+  has_many :course_reviews, dependent: :destroy
 
   enum :role, { student: 0, teacher: 1 }
 
