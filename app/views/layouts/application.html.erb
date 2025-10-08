@@ -25,8 +25,56 @@
   </head>
 
   <body>
-    <main>
+    <% if Current.user %>
+      <div class="min-h-screen bg-base-200">
+        <div class="navbar bg-base-100 shadow-lg">
+          <div class="flex-1">
+            <%= link_to root_path, class: "btn btn-ghost text-2xl" do %>
+              <span class="text-primary">📚</span>
+              SmartClass
+            <% end %>
+          </div>
+          <div class="flex-none">
+            <div class="flex items-center gap-3">
+              <%= link_to "Dersler", courses_path, class: "btn btn-outline btn-sm" %>
+              <% if Current.user.student? %>
+                <%= link_to "📖 Derslerim", my_courses_path, class: "btn btn-outline btn-sm" %>
+              <% elsif Current.user.teacher? %>
+                <%= link_to "👥 Öğrencilerim", my_students_path, class: "btn btn-outline btn-sm" %>
+              <% end %>
+              <%= link_to profile_path, class: "text-sm hover:text-primary transition-colors" do %>
+                <div class="font-medium"><%= Current.user.full_name %></div>
+                <div class="text-xs opacity-70">
+                  <span class="badge badge-<%= Current.user.teacher? ? 'primary' : 'secondary' %> badge-xs">
+                    <%= Current.user.teacher? ? "Öğretmen" : "Öğrenci" %>
+                  </span>
+                </div>
+              <% end %>
+              <%= button_to "Çıkış", session_path, method: :delete, class: "btn btn-outline btn-sm" %>
+            </div>
+          </div>
+        </div>
+        
+        <main>
+          <div class="container mx-auto px-4 py-8">
+            <% if alert = flash[:alert] %>
+              <div class="alert alert-error mb-6">
+                <span><%= alert %></span>
+              </div>
+            <% end %>
+
+            <% if notice = flash[:notice] %>
+              <div class="alert alert-success mb-6">
+                <span><%= notice %></span>
+              </div>
+            <% end %>
+
+            <%= yield %>
+          </div>
+        </main>
+      </div>
+    <% else %>
       <%= yield %>
-    </main>
+    <% end %>
   </body>
 </html>

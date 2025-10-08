@@ -1,28 +1,4 @@
-<div class="min-h-screen bg-base-200">
-  <div class="navbar bg-base-100 shadow-lg">
-    <div class="flex-1">
-      <%= link_to root_path, class: "btn btn-ghost text-2xl" do %>
-        <span class="text-primary">📚</span>
-        SmartClass
-      <% end %>
-    </div>
-    <div class="flex-none">
-      <div class="flex items-center gap-3">
-        <%= link_to profile_path, class: "text-sm hover:text-primary transition-colors" do %>
-          <div class="font-medium"><%= Current.user.full_name %></div>
-          <div class="text-xs opacity-70">
-            <span class="badge badge-<%= Current.user.teacher? ? 'primary' : 'secondary' %> badge-xs">
-              <%= Current.user.teacher? ? "Öğretmen" : "Öğrenci" %>
-            </span>
-          </div>
-        <% end %>
-        <%= button_to "Çıkış", session_path, method: :delete, class: "btn btn-outline btn-sm" %>
-      </div>
-    </div>
-  </div>
-  
-  <div class="container mx-auto px-4 py-8">
-    <div class="flex justify-between items-center mb-6">
+<div class="flex justify-between items-center mb-6">
       <h1 class="text-3xl font-bold">Dersler</h1>
       <% if Current.user.teacher? %>
         <%= link_to "Yeni Ders Ekle", new_course_path, class: "btn btn-primary" %>
@@ -37,7 +13,7 @@
             <p class="text-base-content/70"><%= course.description.truncate(100) %></p>
             
             <div class="flex flex-wrap gap-2 mt-2">
-              <span class="badge badge-outline"><%= course.category.name %></span>
+              <span class="badge badge-outline"><%= course.category&.name || "Kategori Yok" %></span>
               <span class="badge badge-secondary"><%= course.level %></span>
               <span class="badge badge-<%= course.active? ? 'success' : 'warning' %>">
                   <%= course.active? ? 'Aktif' : 'Pasif' %>
@@ -59,13 +35,11 @@
       <% end %>
     </div>
 
-    <% if @courses.empty? %>
-      <div class="text-center py-12">
-        <p class="text-xl text-base-content/70">Henüz aktif ders bulunmuyor.</p>
-        <% if Current.user.teacher? %>
-          <%= link_to "Ders Oluştur", new_course_path, class: "btn btn-primary mt-4" %>
-        <% end %>
-      </div>
+<% if @courses.empty? %>
+  <div class="text-center py-12">
+    <p class="text-xl text-base-content/70">Henüz aktif ders bulunmuyor.</p>
+    <% if Current.user.teacher? %>
+      <%= link_to "Ders Oluştur", new_course_path, class: "btn btn-primary mt-4" %>
     <% end %>
   </div>
-</div>
+<% end %>

@@ -1,0 +1,41 @@
+<h1 class="text-3xl font-bold mb-6">Kayıtlı Derslerim</h1>
+
+    <% if @registered_courses.any? %>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @registered_courses.each do |course| %>
+          <div class="card bg-base-100 shadow-lg">
+            <div class="card-body">
+              <h2 class="card-title"><%= course.title %></h2>
+              <p class="text-base-content/70"><%= course.description.truncate(100) %></p>
+              
+              <div class="flex flex-wrap gap-2 mt-2">
+                <span class="badge badge-outline"><%= course.category&.name || "Kategori Yok" %></span>
+                <span class="badge badge-secondary"><%= course.level %></span>
+              </div>
+              
+              <div class="flex justify-between items-center mt-4">
+                <span class="text-xl font-bold text-primary"><%= course.price %> TL</span>
+                <div class="card-actions">
+                  <%= link_to "Detay", course, class: "btn btn-outline btn-sm" %>
+                </div>
+              </div>
+              
+              <div class="text-xs text-base-content/50 mt-2">
+                Öğretmen: <%= course.user.full_name %>
+              </div>
+              
+              <% registration = Current.user.course_registrations.find_by(course: course) %>
+              <div class="text-xs text-base-content/50">
+                Kayıt tarihi: <%= registration.registered_at.strftime("%d.%m.%Y") %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+<% else %>
+  <div class="text-center py-12">
+    <p class="text-xl text-base-content/70">Henüz hiçbir derse kayıt olmamışsınız.</p>
+    <p class="text-base-content/50 mt-2">Dersler sayfasından ilginizi çeken derslere kayıt olabilirsiniz.</p>
+    <%= link_to "Dersleri İncele", courses_path, class: "btn btn-primary mt-4" %>
+  </div>
+<% end %>
