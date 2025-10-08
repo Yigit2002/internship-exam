@@ -36,3 +36,6 @@ rails server
 - Rails 8.0.3
 - SQLite3
 - TailwindCSS + DaisyUI
+
+![alt text](image-1.png)
+![alt text](image.png)
