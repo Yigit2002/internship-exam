@@ -1,8 +1,11 @@
 class User < ApplicationRecord
   has_secure_password
   has_many :sessions, dependent: :destroy
+  has_many :courses, dependent: :destroy
+  has_many :course_registrations, dependent: :destroy
+  has_many :registered_courses, through: :course_registrations, source: :course
 
-  enum role: { student: 0, teacher: 1 }
+  enum :role, { student: 0, teacher: 1 }
 
   validates :email_address, presence: true, uniqueness: true
   validates :first_name, :last_name, presence: true
