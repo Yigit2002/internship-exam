@@ -1,0 +1,42 @@
+<div class="max-w-4xl mx-auto">
+  <div class="bg-white shadow rounded-lg p-6 mb-6">
+    <div class="flex justify-between items-center">
+      <div>
+        <h1 class="text-2xl font-bold">Hoş geldiniz, <%= Current.user.full_name %>!</h1>
+        <p class="text-gray-600">
+          <%= Current.user.teacher? ? "Öğretmen" : "Öğrenci" %> olarak giriş yaptınız.
+        </p>
+      </div>
+      <div>
+        <%= link_to "Çıkış Yap", session_path, method: :delete, 
+            class: "bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="bg-white shadow rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4">Profilim</h2>
+      <div class="space-y-2">
+        <p><strong>Ad Soyad:</strong> <%= Current.user.full_name %></p>
+        <p><strong>E-posta:</strong> <%= Current.user.email_address %></p>
+        <p><strong>Rol:</strong> <%= Current.user.teacher? ? "Öğretmen" : "Öğrenci" %></p>
+        <% if Current.user.biography.present? %>
+          <p><strong>Biyografi:</strong> <%= Current.user.biography %></p>
+        <% end %>
+      </div>
+      <%= link_to "Profili Düzenle", "#", class: "inline-block mt-4 bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm" %>
+    </div>
+
+    <div class="bg-white shadow rounded-lg p-6">
+      <h2 class="text-xl font-semibold mb-4">Hızlı İşlemler</h2>
+      <div class="space-y-3">
+        <% if Current.user.teacher? %>
+          <div class="text-gray-600">Öğretmen paneli özellikleri yakında...</div>
+        <% else %>
+          <div class="text-gray-600">Öğrenci paneli özellikleri yakında...</div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
