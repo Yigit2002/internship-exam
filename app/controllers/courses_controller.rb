@@ -48,7 +48,7 @@ class CoursesController < ApplicationController
   end
 
   def course_params
-    params.require(:course).permit(:title, :description, :category, :level, :price, :status)
+    params.require(:course).permit(:title, :description, :category_id, :level, :price, :status)
   end
 
   def ensure_teacher
