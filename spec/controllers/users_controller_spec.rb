@@ -9,7 +9,7 @@ RSpec.describe UsersController, type: :controller do
     it 'calls show action' do
       user = User.create!(
         email_address: 'test_controller@example.com',
-        password: '123456',
+        password: '1234567',
         first_name: 'Test',
         last_name: 'User',
         role: 'student'
@@ -25,7 +25,7 @@ RSpec.describe UsersController, type: :controller do
     it 'allows teacher access' do
       teacher = User.create!(
         email_address: 'teacher_controller@example.com',
-        password: '123456',
+        password: '1234567',
         first_name: 'Teacher',
         last_name: 'User', 
         role: 'teacher'
